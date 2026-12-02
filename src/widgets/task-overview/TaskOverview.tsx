@@ -1,13 +1,31 @@
+"use client";
 import { Card } from "@/components/ui/card";
+import { useTasksStore } from "@/entites/tasks";
 import { ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { FC } from "react";
+import { useShallow } from "zustand/shallow";
 
 export const TaskOverview: FC = () => {
+    const router = useRouter();
+    const tasks = useTasksStore(
+        useShallow((state) => state.tasks)
+    );
+
+    const totalTasks = tasks.length;
+    const completedTasks = tasks.filter((task) => task.status === "done").length;
+    const inProgressTasks = tasks.filter((task) => task.status === "in_progress").length;
+    const overdueTasks = tasks.filter((task) => task.status === "cancelled").length;
+
+
     return (
         <Card className="w-full p-5 h-full">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="text-sm font-semibold text-foreground">Task Overview</h3>
-                <button className="text-xs text-foreground/50 hover:text-foreground transition-colors flex items-center gap-0.5">
+                <button
+                    onClick={() => router.push("/tasks")}
+                    className="cursor-pointer text-xs text-foreground/50 hover:text-foreground transition-colors flex items-center gap-0.5"
+                >
                     View all <ChevronRight size={12} />
                 </button>
             </div>
@@ -15,27 +33,27 @@ export const TaskOverview: FC = () => {
                 {[
                     {
                         label: "Total",
-                        value: 32,
+                        value: totalTasks,
                         color: "#6B7280",
-                        bg: "#F9FAFB",
+                        bg: "rgba(107, 114, 128, 0.2)",
                     },
                     {
                         label: "Completed",
-                        value: 14,
+                        value: completedTasks,
                         color: "#22C55E",
-                        bg: "#F0FDF4",
+                        bg: "rgba(34, 197, 94, 0.2)",
                     },
                     {
                         label: "In Progress",
-                        value: 11,
+                        value: inProgressTasks,
                         color: "#3B82F6",
-                        bg: "#EFF6FF",
+                        bg: "rgba(59, 130, 246, 0.2)",
                     },
                     {
                         label: "Overdue",
-                        value: 3,
+                        value: overdueTasks,
                         color: "#EF4444",
-                        bg: "#FEF2F2",
+                        bg: "rgba(239, 68, 68, 0.2)",
                     },
                 ].map((s) => (
                     <div

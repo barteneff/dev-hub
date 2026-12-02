@@ -47,9 +47,9 @@ export const GitHeatmap: FC = async () => {
     const monthList = getMonthList(contributions.weeks)
 
     return (
-        <Card className="h-fit p-5 gap-0 overflow-visible">
+        <Card className="w-fit h-fit p-5 gap-0 overflow-visible">
             <div className="flex items-center justify-between mb-4">
-                <h3 className="text-sm font-semibold text-gray-900">Activity Heatmap</h3>
+                <h3 className="text-sm font-semibold text-foreground">Activity Heatmap</h3>
             </div>
             <div className="w-fit flex flex-col gap-1">
                 <div className="flex items-center justify-between gap-1">

@@ -1,26 +1,20 @@
 "use client"
-
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import {
-  BarChart2,
-  Calendar,
   CheckSquare,
   Code2,
-  FileText,
   FolderKanban,
   LayoutDashboard,
-  Settings,
 } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { type ComponentType, type FC, type SVGProps } from "react"
@@ -31,16 +25,19 @@ const navItems: { icon: NavIcon; label: string; href: string }[] = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
   { icon: CheckSquare, label: "Tasks", href: "/tasks" },
   { icon: FolderKanban, label: "Projects", href: "/projects" },
-  { icon: FileText, label: "Notes", href: "/notes" },
-  { icon: Calendar, label: "Calendar", href: "/calendar" },
-  { icon: BarChart2, label: "Analytics", href: "/analytics" },
+  // { icon: FileText, label: "Notes", href: "/notes" },
+  // { icon: Calendar, label: "Calendar", href: "/calendar" },
+  // { icon: BarChart2, label: "Analytics", href: "/analytics" },
 ]
 
-export const AppSidebar: FC = () => {
+export const AppSidebar: FC<React.ComponentProps<typeof Sidebar>> = (props) => {
   const pathname = usePathname()
 
   return (
-    <Sidebar>
+    <Sidebar
+      collapsible="offcanvas"
+      {...props}
+    >
       <SidebarHeader>
         <div className="flex items-center gap-2.5 px-2 py-1.5">
           <div className="flex size-7 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
@@ -75,7 +72,7 @@ export const AppSidebar: FC = () => {
             ))}
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarGroup>
+        {/* <SidebarGroup>
           <SidebarGroupLabel>Account</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -88,7 +85,7 @@ export const AppSidebar: FC = () => {
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
-        </SidebarGroup>
+        </SidebarGroup> */}
       </SidebarContent>
       <SidebarFooter />
     </Sidebar>
